@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetweenUs tanıtım sitesi</title>
+<meta name="claude:search" content="Uzak mesafe çiftleri için iPhone uygulaması BetweenUs'un Türkçe tanıtım sitesi. Özellikleri uygulamanın gerçek ekran görüntüleriyle anlatır: anlık kalpler, partnerin widget'ına düşen fotoğraflar, kilit ekranında kavuşma sayacı, mektuplar, anılar, ortak evcil hayvan. Gül ve lavanta renkli, telefon çerçeveli bir ürün tanıtım sayfası; gizlilik, Premium ve sık sorulan sorular bölümleri var.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f7,#121116);--card:light-dark(#ffffff,#1e1c24);--soft:light-dark(#fff0ee,#1a1720);
+--ink:light-dark(#252229,#f7f2f5);--mute:light-dark(#6b6370,#b1a9b8);--line:light-dark(#f0e3e3,#34303d);
+--rose:#f28b9d;--lav:#b8a4f5;--peach:#ffb8a7;--roseText:light-dark(#b8435a,#f7a3b2);
+--field:light-dark(#f28b9d,#3a1b27);--fieldInk:light-dark(#252229,#fbeef1);--lavField:light-dark(#e6defd,#221d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:21px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+/* üst menü */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--field) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--fieldInk)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.links a:hover,.links a:focus-visible{background:color-mix(in srgb,var(--fieldInk) 12%,transparent)}
+@media(max-width:640px){.links a.opt{display:none}}
+
+/* kapak */
+.hero{background:var(--field);color:var(--fieldInk);padding-top:clamp(32px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .copy{padding-bottom:clamp(40px,6vw,96px);display:grid;gap:22px}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);max-width:34ch}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.dark{background:#252229;color:#fff}
+.btn.ghost{border:2px solid currentColor}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;opacity:.85}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;min-height:520px}
+.stage .phone:first-child{transform:translate(14%,4%) rotate(-5deg);z-index:1}
+.stage .phone:last-child{transform:translate(-14%,-6%) rotate(4deg);z-index:2}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:8px}.stage{min-height:0;margin-top:8px}}
+
+/* telefon çerçevesi */
+.phone{width:min(300px,44vw);aspect-ratio:506/1100;border-radius:46px;background:#16141a;padding:9px;box-shadow:0 30px 60px -20px rgba(60,20,40,.45),inset 0 0 0 2px #3b3640;flex:none}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:38px}
+.phone.sm{width:min(250px,62vw)}
+
+/* sayılar şeridi */
+.strip{background:var(--lavField);padding-block:28px}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.strip b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1}
+.strip span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* özellikler */
+.feature .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.feature.alt{background:var(--soft)}
+.feature.alt .shots{order:-1}
+.feature .text{display:grid;gap:18px;max-width:560px}
+.kicker{font-weight:700;color:var(--roseText);font-size:16px}
+.feature ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.feature li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;color:var(--mute)}
+.feature li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rose);margin-top:9px;justify-self:center}
+.feature li b{color:var(--ink);font-weight:700}
+.shots{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.shots .phone:nth-child(2){margin-top:48px}
+@media(max-width:860px){.feature .wrap{grid-template-columns:minmax(0,1fr)}.feature.alt .shots{order:0}.shots .phone{width:min(230px,42vw)}.shots .phone:nth-child(2){margin-top:28px}}
+
+/* sayaç bölümü: tam genişlik renk alanı */
+.reunion{background:var(--field);color:var(--fieldInk)}
+.reunion .wrap{display:grid;gap:40px}
+.reunion .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.reunion .top p{font-size:18px}
+.reunion .shots .phone:nth-child(2){margin-top:0}
+.reunion .note{background:color-mix(in srgb,var(--fieldInk) 10%,transparent);border-radius:22px;padding:18px 20px;font-size:15px}
+@media(max-width:860px){.reunion .top{grid-template-columns:minmax(0,1fr)}}
+
+/* küçük özellik ızgarası */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.tile{background:var(--card);border-radius:26px;padding:24px;display:grid;gap:10px;align-content:start;box-shadow:0 1px 0 var(--line)}
+.tile p{color:var(--mute);font-size:16px}
+.ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--rose) 22%,transparent);color:var(--roseText)}
+.ico svg{width:24px;height:24px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* widget listesi */
+.widgets{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:32px}
+.widget{border-radius:24px;padding:20px;background:linear-gradient(140deg,color-mix(in srgb,var(--rose) 30%,var(--card)),color-mix(in srgb,var(--lav) 26%,var(--card)));display:grid;gap:6px;min-height:150px;align-content:end}
+.widget b{font-size:18px}
+.widget span{font-size:14px;color:var(--mute)}
+.widget small{font-size:13px;font-weight:700;color:var(--roseText)}
+
+/* galeri */
+.gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;margin-top:32px;scrollbar-width:thin}
+.gallery figure{scroll-snap-align:start;margin:0;flex:none;display:grid;gap:12px;justify-items:center}
+.gallery .phone{width:220px;border-radius:36px;padding:7px}
+.gallery .phone img{border-radius:30px}
+.gallery figcaption{font-size:15px;font-weight:600;color:var(--mute)}
+.ghead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line),0 6px 16px -8px rgba(0,0,0,.25);cursor:pointer;font:inherit;font-size:20px}
+.arrows button:focus-visible,.btn:focus-visible,.links a:focus-visible,summary:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+
+/* gizlilik */
+.privacy{background:var(--lavField)}
+.privacy .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+.privacy ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-radius:26px;overflow:hidden}
+.privacy li{background:var(--card);padding:18px 22px;display:grid;gap:4px}
+.privacy li b{font-size:17px}
+.privacy li span{color:var(--mute);font-size:16px}
+@media(max-width:860px){.privacy .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* premium */
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:36px}
+.plan{border-radius:30px;padding:clamp(22px,3vw,34px);background:var(--card);display:grid;gap:16px;align-content:start;box-shadow:0 1px 0 var(--line)}
+.plan.pro{background:var(--field);color:var(--fieldInk)}
+.plan ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.plan .tag{font-weight:700;font-size:15px;opacity:.8}
+@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+/* sss */
+details{background:var(--card);border-radius:20px;margin-top:10px;box-shadow:0 1px 0 var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--roseText)}
+details[open] summary::after{content:"–"}
+details p{padding:0 22px 20px;color:var(--mute)}
+.faq .wrap{max-width:860px}
+
+footer{background:#252229;color:#f7f2f5}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer p{font-size:15px;opacity:.75}
+</style>
+</head>
+<body>
+
+<nav aria-label="Ana menü"><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f28b9d"/><stop offset="1" stop-color="#b8a4f5"/></linearGradient></defs><circle cx="10" cy="14" r="10" fill="#f28b9d"/><circle cx="20" cy="14" r="10" fill="#b8a4f5" opacity=".9"/><path d="M15 19.5c-3-2.2-5-4-5-6.2a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1c0 2.2-2 4-5 6.2z" fill="#fff"/></svg>BetweenUs</a>
+  <div class="links">
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#sayac" class="opt">Kavuşma sayacı</a>
+    <a href="#ekranlar">Ekranlar</a>
+    <a href="#gizlilik">Gizlilik</a>
+    <a href="#premium" class="opt">Premium</a>
+    <a href="#sss">SSS</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="copy">
+    <h1>Uzaktaki sevgilinle her gün aynı odada gibi</h1>
+    <p class="lede">BetweenUs, iki kişilik özel bir iPhone uygulaması. Bir dokunuşla kalp gönderin, şu anınızı birbirinizin ana ekranına bırakın, kavuşacağınız güne kilit ekranından birlikte geri sayın.</p>
+    <div class="badges">
+      <a class="btn dark" href="#basla"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path fill="currentColor" d="M14.9 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9C4.4 4.8 2.8 5.8 1.9 7.3c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-3-4.3zM12.3 2.9c.7-.9 1.2-2.1 1.1-2.9-1 0-2.3.7-3 1.6-.7.7-1.2 2-1.1 2.8 1.1.1 2.3-.6 3-1.5z"/></svg>Yakında App Store'da</a>
+      <a class="btn ghost" href="#ozellikler">Neler yapabilirsiniz?</a>
+    </div>
+    <div class="facts"><span>iPhone · iOS 18 ve üstü</span><span>Türkçe ve İngilizce</span><span>Apple ile giriş</span></div>
+  </div>
+  <div class="stage" aria-label="Uygulamadan iki ekran">
+    <div class="phone"><img src="img/lock.jpg" alt="Kilit ekranında Ada ile kavuşmana 18 gün 5 saat yazan geri sayım" width="506" height="1100"></div>
+    <div class="phone"><img src="img/home.jpg" alt="Ana sayfa: iki avatar arasında ip, 842 gündür birlikte sayacı ve hızlı kalp düğmeleri" width="506" height="1100"></div>
+  </div>
+</div></header>
+
+<section class="strip" aria-label="Kısaca"><div class="wrap">
+  <div><b>2 kişi</b><span>Her çift kendi özel alanında</span></div>
+  <div><b>7 widget</b><span>Ana ekran ve kilit ekranı için</span></div>
+  <div><b>1 dokunuş</b><span>Kalp, özlem, sarılma, öpücük</span></div>
+  <div><b>1 abonelik</b><span>Premium ikinize birden açılır</span></div>
+</div></section>
+
+<section class="band feature" id="ozellikler"><div class="wrap">
+  <div class="text">
+    <p class="kicker">Ona ulaş</p>
+    <h2>Bir dokunuş, onun ekranında kalpler</h2>
+    <p>Mesaj yazacak vaktin yokken de aklında olduğunu bilsin. Ana sayfadaki beş düğmeden birine dokunursun; uygulaması açıksa ekranında kalpler uçuşur, kapalıysa bildirim gelir.</p>
+    <ul>
+      <li><span><b>Kalp, Aklımdasın, Özledim, Sarıl, Öpücük.</b> Her birinin kendi canlandırması var.</span></li>
+      <li><span><b>Kısa not.</b> 140 karakterlik bir not bırak; partnerinin "Son mesaj" widget'ında da görünür.</span></li>
+      <li><span><b>Ruh hali.</b> Nasıl hissettiğini paylaş, ikinizinki yan yana dursun.</span></li>
+      <li><span><b>Widget'tan kalp.</b> Uygulamayı açmadan, ana ekrandaki kalbe dokunarak gönder.</span></li>
+    </ul>
+  </div>
+  <div class="shots">
+    <div class="phone"><img src="img/incoming.jpg" alt="Kalp gönderildikten sonra ekranda uçuşan kalpler ve Gönderildi: Ada bildirimi" width="506" height="1100" loading="lazy"></div>
+    <div class="phone"><img src="img/home2.jpg" alt="Hızlı etkileşim düğmeleri, son not ve Şu an fotoğraf kartı" width="506" height="1100" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band feature alt"><div class="wrap">
+  <div class="text">
+    <p class="kicker">Şu an</p>
+    <h2>Şu anından bir kare, onun ana ekranında</h2>
+    <p>Kahveni, yolunu, pencereden gördüğünü çek ve birkaç kelime ekle. Fotoğraf partnerinin ana ekranındaki "Şu an" widget'ına düşer; uygulamayı açmasına gerek kalmaz.</p>
+    <ul>
+      <li><span><b>Kamera ya da galeri.</b> Çek veya seç, 60 karakterlik bir not ekle, gönder.</span></li>
+      <li><span><b>30 gün sonra kendiliğinden silinir.</b> Telefonlarınız şişmez, sunucuda da kalmaz.</span></li>
+      <li><span><b>Anı olarak sakla.</b> Sevdiğin kareyi tek dokunuşla kalıcı anılarınıza taşı.</span></li>
+      <li><span><b>Kalp gönder.</b> Gelen fotoğrafa oradan karşılık ver.</span></li>
+    </ul>
+  </div>
+  <div class="shots">
+    <div class="phone"><img src="img/snaps.jpg" alt="Şu an ekranı: Yanımdaki sandalye boş notlu fotoğraf, Anı olarak sakla ve Kalp gönder düğmeleri" width="506" height="1100" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band reunion" id="sayac"><div class="wrap">
+  <div class="top">
+    <div style="display:grid;gap:16px">
+      <p class="kicker" style="color:inherit;opacity:.8">Kavuşma sayacı</p>
+      <h2>Kavuşmanıza kalan süre, kilit ekranında</h2>
+    </div>
+    <p>Buluşacağınız günü ve yeri yazın; ana sayfada saniye saniye geri sayılır. İsterseniz sayaç kilit ekranına ve Dynamic Island'a da çıkar. Buluşma gününde kendiliğinden başlar, son saatlerde saniyeleri sayar.</p>
+  </div>
+  <div class="shots">
+    <div class="phone sm"><img src="img/home3.jpg" alt="Ana sayfada Kavuşmamıza kalan kartı: 18 gün 05 saat 06 dakika, İzmir tren garı, Kilit ekranında göster düğmesi" width="506" height="1100" loading="lazy"></div>
+    <div class="phone sm"><img src="img/island.jpg" alt="Dynamic Island açılmış: Ada ile kavuşmana 18 gün 5 saat, ilerleme çubuğu ve yer" width="506" height="1100" loading="lazy"></div>
+    <div class="phone sm"><img src="img/lock.jpg" alt="Kilit ekranında partnerin fotoğrafı ve kalan süre" width="506" height="1100" loading="lazy"></div>
+  </div>
+  <p class="note">Gece sizi uyandırmaz: buluşmadan yaklaşık 7 saat önce başlar, gece 23.00 ile sabah 08.00 arasına denk gelirse sabah başlar. Biriniz tarihi değiştirirse diğerine haber gider ve sayacı kendiliğinden güncellenir. Apple canlı sayacı en fazla 8 saat açık tutar; günlerce görmek için kilit ekranına "Kavuşmaya kalan" widget'ını ekleyebilirsiniz.</p>
+</div></section>
+
+<section class="band feature"><div class="wrap">
+  <div class="text">
+    <p class="kicker">Mektuplar</p>
+    <h2>Açılma günü gelene kadar mühürlü mektuplar</h2>
+    <p>Yılbaşı, doğum günü ya da kavuştuğunuz gün için bugünden bir mektup yaz. Seçtiğin gün gelene kadar kimse açamaz; sen bile.</p>
+    <ul>
+      <li><span><b>Gerçekten kapalı.</b> İçerik açılma gününe kadar sunucuda kilitli durur. Telefonun saatini ileri almak işe yaramaz.</span></li>
+      <li><span><b>Mührü kır.</b> Günü gelen mektup zarfıyla açılır; o gün bildirim gelir.</span></li>
+      <li><span><b>Premium ile fotoğraf ve ses kaydı</b> ekleyebilir, üç özel zarftan birini seçebilirsin.</span></li>
+    </ul>
+  </div>
+  <div class="shots">
+    <div class="phone"><img src="img/letters.jpg" alt="Mektuplar: Sana gelenler ve Senden gidenler listesi, kilitli zarflar ve Mektup yaz düğmesi" width="506" height="1100" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band feature alt"><div class="wrap">
+  <div class="text">
+    <p class="kicker">Anılar</p>
+    <h2>İkinizin hikâyesi; zaman çizelgesi, takvim ve harita</h2>
+    <p>Fotoğraf, video ve notlarla anılarınızı birlikte biriktirin. Her anı ikinizin de telefonunda, aynı yerde.</p>
+    <ul>
+      <li><span><b>Geçmiş yıllarda bugün.</b> Bir yıl önce bugün ne yaptığınızı hatırlatır.</span></li>
+      <li><span><b>Harita.</b> Birlikte gittiğiniz şehirleri ve anıları haritada görün.</span></li>
+      <li><span><b>Etiketler ve favoriler.</b> Buluşma, gündelik, özel günler; yorum ve tepkiler.</span></li>
+    </ul>
+  </div>
+  <div class="shots">
+    <div class="phone"><img src="img/memories.jpg" alt="Anılar ekranı: Geçmiş yıllarda bugün kartı ve zaman çizelgesi" width="506" height="1100" loading="lazy"></div>
+    <div class="phone"><img src="img/map.jpg" alt="Anılar haritası: Avrupa haritasında anıların fotoğraflı işaretleri" width="506" height="1100" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">Daha fazlası</p>
+  <h2 style="margin-top:14px;max-width:18ch">Birlikte oynayın, birlikte büyütün</h2>
+  <div class="grid">
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/></svg></div><h3>Günün sorusu</h3><p>Her gün yeni bir soru. Partnerinin cevabı, sen de cevaplayana kadar gizli kalır.</p></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 11V6a2 2 0 1 1 4 0v5M12 10V4.5a2 2 0 1 1 4 0V11M16 9a2 2 0 1 1 4 0v5a7 7 0 0 1-14 0v-2a2 2 0 1 1 4 0"/></svg></div><h3>Canlı dokunuş</h3><p>İkiniz de aynı anda açınca parmaklarınız ekranda buluşur, telefonunuz titrer.</p></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M9 3l1.5 3M15 3l-1.5 3M9.5 15c1.4 1.2 3.6 1.2 5 0"/></svg></div><h3>Dostumuz</h3><p>İkinizin ortak evcil hayvanı. Siz etkileştikçe büyür; ihmal edince ceza yok, sadece özler.</p></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Birbirimizi ne kadar tanıyoruz?</h3><p>Tanışma testi ve ilişki kartlarıyla daha önce sormadığınız soruları keşfedin.</p></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg></div><h3>Birlikte planlayın</h3><p>Ortak görevler, buluşma fikirleri ve hayal listesi; ikinizin de görüp işaretleyebildiği.</p></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>Özel günler</h3><p>İlk tanışma, ilk buluşma, yıl dönümleri. Bir gün önce ve o sabah hatırlatılır.</p></div>
+  </div>
+</div></section>
+
+<section class="band feature alt"><div class="wrap">
+  <div class="text">
+    <p class="kicker">Biz</p>
+    <h2>Kaç gündür birliktesiniz, tam olarak</h2>
+    <p>Birlikte olduğunuz süre yıl, ay ve gün olarak; ilk tanışma ve ilk buluşma tarihleriniz; ortak kapak fotoğrafınız. İsterseniz konumunuzu açıp aranızdaki yaklaşık mesafeyi görürsünüz. Konum paylaşımı varsayılan olarak kapalı.</p>
+  </div>
+  <div class="shots">
+    <div class="phone"><img src="img/us.jpg" alt="Biz ekranı: Deniz ve Ada, 2 yıl 3 ay 21 gün, İlklerimiz kartları" width="506" height="1100" loading="lazy"></div>
+    <div class="phone"><img src="img/pet.jpg" alt="Dostumuz ekranı: pembe evcil hayvan Lumi, besle, sev, oyna, uyut düğmeleri" width="506" height="1100" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">Widget'lar</p>
+  <h2 style="margin-top:14px;max-width:20ch">Uygulamayı açmadan da yanınızda</h2>
+  <div class="widgets" id="widgets"></div>
+</div></section>
+
+<section class="band" id="ekranlar" style="background:var(--soft)"><div class="wrap">
+  <div class="ghead">
+    <div style="display:grid;gap:14px"><p class="kicker">Ekranlar</p><h2>Uygulamanın içinden</h2></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Önceki ekran">←</button><button type="button" id="next" aria-label="Sonraki ekran">→</button></div>
+  </div>
+  <div class="gallery" id="gallery" tabindex="0" aria-label="Ekran görüntüleri, yana kaydırın"></div>
+  <p style="color:var(--mute);font-size:15px">Görüntüler uygulamanın demo modundan; isimler ve fotoğraflar örnektir.</p>
+</div></section>
+
+<section class="band privacy" id="gizlilik"><div class="wrap">
+  <div style="display:grid;gap:18px;align-content:start">
+    <p class="kicker">Gizlilik</p>
+    <h2>Aranızda olan aranızda kalır</h2>
+    <p style="color:var(--mute)">Bu kurallar yalnızca uygulamada değil, sunucunun kendisinde uygulanıyor. Uygulama değiştirilse bile aşılamaz.</p>
+  </div>
+  <ol id="privacy"></ol>
+</div></section>
+
+<section class="band" id="premium"><div class="wrap">
+  <p class="kicker">Premium</p>
+  <h2 style="margin-top:14px;max-width:20ch">Tek abonelik, ikinize birden</h2>
+  <div class="plans">
+    <div class="plan">
+      <p class="tag">Ücretsiz</p>
+      <h3>Her şeyin temeli</h3>
+      <ul>
+        <li>Kalpler, notlar, ruh hali ve canlı dokunuş</li>
+        <li>Şu an fotoğrafları ve 7 widget</li>
+        <li>Kavuşma sayacı ve kilit ekranı geri sayımı</li>
+        <li>Mektuplar, anılar, takvim ve harita</li>
+        <li>Günün sorusu, ortak evcil hayvan, ortak listeler</li>
+        <li>200 MB ortak anı alanı</li>
+      </ul>
+    </div>
+    <div class="plan pro">
+      <p class="tag">Premium</p>
+      <h3>Biriniz alınca ikiniz de kullanırsınız</h3>
+      <ul>
+        <li>5 GB ortak anı alanı</li>
+        <li>Fotoğraflı ve sesli mektuplar, üç özel zarf</li>
+        <li>Bütün test paketleri ve kart desteleri</li>
+        <li>Lavanta, Okyanus, Orman ve Gün Batımı temaları; widget'larda da</li>
+        <li>Evcil hayvan aksesuarları: çiçek, gözlük, taç, hale</li>
+        <li>İlişki istatistikleri</li>
+      </ul>
+      <p style="font-size:15px;opacity:.85">Fiyatlar App Store'da yayınlanınca açıklanacak.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band faq" id="sss" style="background:var(--soft)"><div class="wrap">
+  <h2>Sık sorulanlar</h2>
+  <div id="faq" style="margin-top:28px"></div>
+</div></section>
+
+<section class="band hero" id="basla" style="padding-bottom:clamp(48px,7vw,104px)"><div class="wrap" style="grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;gap:20px">
+  <h2 style="max-width:18ch">Aradaki kilometreler aynı kalsın, siz yakınlaşın</h2>
+  <p style="max-width:52ch;font-size:18px">BetweenUs şu an TestFlight'ta deneniyor ve yakında App Store'da olacak.</p>
+  <a class="btn dark" href="#top">Başa dön</a>
+</div></section>
+
+<footer class="band" style="padding-block:32px"><div class="wrap">
+  <a class="logo" href="#top" style="color:#f7f2f5">BetweenUs</a>
+  <p>iPhone için, iki kişi için. iOS 18 ve üstü.</p>
+</div></footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const shots = [
+    ["home", "Ana sayfa"], ["home2", "Ona ulaş"], ["incoming", "Kalp geldi"], ["home3", "Kavuşma sayacı"],
+    ["island", "Dynamic Island"], ["lock", "Kilit ekranı"], ["snaps", "Şu an"], ["question", "Günün sorusu"],
+    ["letters", "Mektuplar"], ["memories", "Anılar"], ["map", "Anı haritası"], ["us", "Biz"],
+    ["pet", "Dostumuz"], ["touch", "Canlı dokunuş"], ["activities", "Aktiviteler"], ["premium", "Premium"]
+  ];
+  const gallery = document.getElementById("gallery");
+  gallery.innerHTML = shots.map(([f, t]) => `<figure><div class="phone"><img src="img/${f}.jpg" alt="${esc(t)} ekranı" width="506" height="1100" loading="lazy"></div><figcaption>${esc(t)}</figcaption></figure>`).join("");
+  const step = d => gallery.scrollBy({ left: d * (gallery.querySelector("figure").offsetWidth + 18) * 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  gallery.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
+
+  const widgets = [
+    ["Şu an", "Partnerinin gönderdiği son fotoğraf ve notu.", "Ana ekran · küçük, büyük"],
+    ["Birlikte geçen günler", "Kaç gündür birliktesiniz; orta boyda fotoğrafıyla.", "Ana ekran ve kilit ekranı"],
+    ["Kavuşmaya kalan", "Buluşacağınız güne kalan gün, son gün saat.", "Ana ekran ve kilit ekranı"],
+    ["Partnerin fotoğrafı", "Onun yüzü, hep yakında.", "Ana ekran · küçük, büyük"],
+    ["Son mesaj", "Ondan gelen son not ya da kalp.", "Ana ekran ve kilit ekranı"],
+    ["Dostumuz", "Evcil hayvanınızın keyfi nasıl.", "Ana ekran"],
+    ["Kalp gönder", "Dokun, kalp gitsin; uygulama açılmaz.", "Ana ekran ve kilit ekranı"]
+  ];
+  document.getElementById("widgets").innerHTML = widgets.map(([t, d, w]) => `<div class="widget"><small>${esc(w)}</small><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("");
+
+  const privacy = [
+    ["Her çift yalnızca kendi verisini görür", "Başka bir çiftin anısına, mektubuna ya da fotoğrafına erişim veritabanı kurallarıyla engellidir."],
+    ["Mektuplar gününden önce açılmaz", "İçerik açılma gününe kadar sunucuda kilitli durur; telefonun tarihini değiştirmek işe yaramaz."],
+    ["Cevaplar ikiniz de cevaplayınca görünür", "Günün sorusunda partnerinin cevabı, sen cevaplamadan sana gönderilmez bile."],
+    ["Fotoğraflar özel depoda", "Medya herkese açık bir adreste durmaz; yalnızca çiftin üyeleri açabilir."],
+    ["Konum varsayılan olarak kapalı", "Açarsan yalnızca yuvarlanmış konum paylaşılır; kapatınca silinir."],
+    ["Kilit ekranında ne görüneceğini sen seçersin", "İsimler, notlar ve sayaçlar kilit ekranında ancak sen izin verirsen görünür. Bildirimlere içerik yazılmaz."],
+    ["Verin senin", "Tüm verini uygulamadan dışa aktarabilir, hesabını kalıcı olarak silebilirsin. Ayrılan çiftlerin verisi 30 gün sonra temizlenir."]
+  ];
+  document.getElementById("privacy").innerHTML = privacy.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("");
+
+  const faq = [
+    ["İkimizin de uygulamayı indirmesi gerekiyor mu?", "Evet. Biriniz bir davet kodu oluşturur, diğeri kodu yazar ya da QR kodu okutur, davet eden onaylar. Kod 24 saat geçerlidir ve bir kez kullanılır."],
+    ["Android'de çalışıyor mu?", "Hayır, BetweenUs şimdilik yalnızca iPhone için. iOS 18 veya daha yenisi gerekir."],
+    ["Premium'u ikimiz de mi almalıyız?", "Hayır. Biriniz abone olunca Premium ikinize birden açılır; bu sunucuda doğrulanır."],
+    ["Bildirimler kilit ekranında ne yazıyor?", "Yalnızca kimden ve ne tür bir şey geldiği, örneğin \"Ada sana kalbini gönderdi\". Mektup ya da cevap içeriği bildirime yazılmaz."],
+    ["Kilit ekranındaki geri sayım neden 8 saat sonra kapanıyor?", "Apple canlı etkinlikleri en fazla 8 saat açık tutuyor. Bu yüzden sayaç buluşma gününde kendiliğinden başlar; daha uzun süre görmek için \"Kavuşmaya kalan\" widget'ını ekleyebilirsiniz."],
+    ["Ayrılırsak ne olur?", "Eşleşmeyi bitirince ikiniz de ortak verilere erişimi kaybedersiniz. Veriler 30 gün sonra kalıcı olarak silinir; öncesinde dışa aktarabilirsiniz."],
+    ["Uygulamayı denemeden önce görebilir miyim?", "Evet. Açılışta Demo Modu var: örnek bir çiftin verisiyle bütün ekranları gezebilirsiniz, hiçbir şey kaydedilmez."]
+  ];
+  document.getElementById("faq").innerHTML = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
