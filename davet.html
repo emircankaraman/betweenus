@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetweenUs daveti</title>
+<meta name="description" content="Sevdiğin kişi seni BetweenUs'a davet etti: yalnızca ikinize ait özel bir alan.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="BetweenUs'a davetlisin ❤️">
+<meta property="og:description" content="Yalnızca ikinize ait özel bir alan. A private space for just the two of you.">
+<meta property="og:image" content="https://emircankaraman.github.io/betweenus/img/home.jpg">
+<meta property="og:type" content="website">
+<script>
+// Kod adresin # kısmında gelir; bu kısım hiçbir sunucuya gönderilmez.
+var kod = (location.hash.match(/^#([A-HJ-NP-Z2-9]{8})$/i) || [])[1];
+kod = kod ? kod.toUpperCase() : "";
+// Safari'nin kendi "Aç / Yükle" şeridi: uygulama yüklüyse daveti doğrudan açar.
+document.write('<meta name="apple-itunes-app" content="app-id=6850353220' + (kod ? ", app-argument=betweenus://invite/" + kod : "") + '">');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#f28b9d,#3a1b27);--ink:light-dark(#252229,#fbeef1);--card:light-dark(#fff,#1e1c24);--cardInk:light-dark(#252229,#f7f2f5);--mute:light-dark(#6b6370,#b1a9b8);--line:light-dark(#f0e3e3,#34303d)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:var(--field);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:max(32px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+main{width:100%;max-width:440px;display:grid;gap:22px}
+p,h1,ol{margin:0}
+.logo{font-weight:800;font-size:19px;color:inherit;text-decoration:none}
+h1{font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.card{background:var(--card);color:var(--cardInk);border-radius:28px;padding:24px;display:grid;gap:14px}
+.kod{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.kod small{display:block;color:var(--mute);font-size:14px}
+.kod b{font:700 clamp(22px,6.6vw,28px)/1.3 ui-monospace,Menlo,monospace;white-space:nowrap;user-select:all;-webkit-user-select:all}
+button,.btn{font:inherit;font-weight:700;min-height:52px;border-radius:999px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:0 22px}
+.btn.dark{background:light-dark(#252229,#f7f2f5);color:light-dark(#fff,#252229)}
+.btn.ghost{border:2px solid currentColor;color:inherit}
+#kopyala{min-height:44px;padding:0 16px;font-size:15px;background:light-dark(#fff0ee,#34303d);color:inherit;flex:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+ol{padding-left:22px;color:var(--mute);font-size:15px}
+li+li{margin-top:6px}
+.alt{font-size:14px}
+.alt a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="./">BetweenUs</a>
+  <h1 data-en="You're invited to a space for two">İki kişilik bir alana davetlisin</h1>
+  <p data-en="Someone who loves you wants to share BetweenUs with you: hearts, letters, memories and a countdown to the day you meet. Only the two of you can see it.">Seni seven biri BetweenUs'u seninle paylaşmak istiyor: kalpler, mektuplar, anılar ve buluşma gününüze geri sayım. Yalnızca ikiniz görürsünüz.</p>
+  <div class="card">
+    <div class="kod" id="kodKutusu" hidden>
+      <div><small data-en="Your invitation code">Davet kodun</small><b id="kod"></b></div>
+      <button id="kopyala" type="button" data-en="Copy">Kopyala</button>
+    </div>
+    <p id="kodYok" hidden data-en="This link has no valid invitation code. Ask your partner to send the invitation again.">Bu bağlantıda geçerli bir davet kodu yok. Partnerinden daveti yeniden göndermesini iste.</p>
+    <p id="iphoneDegil" hidden data-en="BetweenUs works on iPhone. Open this link on your iPhone.">BetweenUs iPhone'da çalışır. Bu bağlantıyı iPhone'undan aç.</p>
+    <a class="btn dark" href="https://apps.apple.com/app/id6850353220" data-en="Download on the App Store">App Store'dan indir</a>
+    <a class="btn ghost" id="ac" hidden data-en="I have the app, open the invitation">Uygulama yüklü, daveti aç</a>
+    <ol id="adimlar" hidden>
+      <li data-en="Download the app and sign in with Apple.">Uygulamayı indir, Apple ile giriş yap.</li>
+      <li data-en="Come back to this page and open the invitation, or type the code in the app.">Bu sayfaya dönüp daveti aç ya da kodu uygulamaya yaz.</li>
+      <li data-en="Your partner confirms it's you.">Partnerin seni onaylasın.</li>
+    </ol>
+  </div>
+  <p class="alt" data-en="Free to download. iOS 18 or later."><span>İndirmesi ücretsiz. iOS 18 ve üstü.</span></p>
+  <p class="alt"><a href="gizlilik.html" data-en="Privacy policy">Gizlilik politikası</a></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const ingilizce = !/^tr/i.test(navigator.language || "tr");
+if (ingilizce) {
+  document.documentElement.lang = "en";
+  document.title = "BetweenUs invitation";
+  document.querySelectorAll("[data-en]").forEach((e) => { e.textContent = e.dataset.en; });
+}
+$("kodYok").hidden = !!kod;
+for (const id of ["kodKutusu", "ac", "adimlar"]) $(id).hidden = !kod;
+if (kod) {
+  $("kod").textContent = kod.slice(0, 4) + "-" + kod.slice(4);
+  $("ac").href = "betweenus://invite/" + kod;
+}
+const elma = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+if (!elma) { $("iphoneDegil").hidden = false; $("ac").hidden = true; }
+$("kopyala").onclick = async () => {
+  const eski = $("kopyala").textContent;
+  try { await navigator.clipboard.writeText($("kod").textContent); $("kopyala").textContent = ingilizce ? "Copied" : "Kopyalandı"; }
+  catch { getSelection().selectAllChildren($("kod")); }
+  setTimeout(() => { $("kopyala").textContent = eski; }, 2000);
+};
+addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
